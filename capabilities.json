@@ -1,0 +1,1675 @@
+{
+  "privileges": [],
+  "dataRoles": [
+    {
+      "name": "levels",
+      "displayName": "Hierarchy levels (Region, Branch, Banker...)",
+      "kind": "GroupingOrMeasure",
+      "description": "Required. Put the fields in order from the top level to the lowest level, for example Region, Branch, Banker. One field gives a flat ranked list."
+    },
+    {
+      "name": "value",
+      "displayName": "Primary measure",
+      "kind": "GroupingOrMeasure",
+      "description": "Required. The measure the leaderboard ranks by (sales, referrals, conversion...). Drawn with an inline bar."
+    },
+    {
+      "name": "target",
+      "displayName": "Target (optional)",
+      "kind": "GroupingOrMeasure",
+      "description": "Optional. Target / budget / plan for the primary measure. Adds the % of target column with a progress bar and colour."
+    },
+    {
+      "name": "extra",
+      "displayName": "Extra measures (up to 3)",
+      "kind": "GroupingOrMeasure",
+      "description": "Optional. Up to three more measures shown as columns, each with its own number format."
+    },
+    {
+      "name": "prior",
+      "displayName": "Prior rank / prior period (optional)",
+      "kind": "GroupingOrMeasure",
+      "description": "Optional. Either last period's rank number or last period's value of the primary measure. Drives the movement arrows."
+    },
+    {
+      "name": "tooltips",
+      "displayName": "Tooltips",
+      "kind": "GroupingOrMeasure",
+      "description": "Optional. Extra fields shown in the hover tooltip."
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "conditions": [
+        {
+          "levels": {
+            "max": 6
+          },
+          "value": {
+            "max": 1
+          },
+          "target": {
+            "max": 1
+          },
+          "extra": {
+            "max": 3
+          },
+          "prior": {
+            "max": 1
+          }
+        }
+      ],
+      "table": {
+        "rows": {
+          "select": [
+            {
+              "for": {
+                "in": "levels"
+              }
+            },
+            {
+              "for": {
+                "in": "value"
+              }
+            },
+            {
+              "for": {
+                "in": "target"
+              }
+            },
+            {
+              "for": {
+                "in": "extra"
+              }
+            },
+            {
+              "for": {
+                "in": "prior"
+              }
+            },
+            {
+              "for": {
+                "in": "tooltips"
+              }
+            }
+          ],
+          "dataReductionAlgorithm": {
+            "window": {
+              "count": 30000
+            }
+          }
+        }
+      }
+    }
+  ],
+  "objects": {
+    "textSizes": {
+      "displayName": "Text sizes",
+      "properties": {
+        "fontFamily": {
+          "type": {
+            "formatting": {
+              "fontFamily": true
+            }
+          }
+        },
+        "rowSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "headerSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "rankSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "searchSize": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "messageSize": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "layout": {
+      "displayName": "Layout",
+      "properties": {
+        "mode": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "tree",
+                "displayName": "Expand / collapse tree"
+              },
+              {
+                "value": "flat",
+                "displayName": "Flat ranked list at one level"
+              }
+            ]
+          }
+        },
+        "flatLevel": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "last",
+                "displayName": "Lowest level (last field)"
+              },
+              {
+                "value": "1",
+                "displayName": "Level 1 (first field)"
+              },
+              {
+                "value": "2",
+                "displayName": "Level 2"
+              },
+              {
+                "value": "3",
+                "displayName": "Level 3"
+              },
+              {
+                "value": "4",
+                "displayName": "Level 4"
+              },
+              {
+                "value": "5",
+                "displayName": "Level 5"
+              },
+              {
+                "value": "6",
+                "displayName": "Level 6"
+              }
+            ]
+          }
+        },
+        "initialExpand": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "0",
+                "displayName": "Collapsed (level 1 only)"
+              },
+              {
+                "value": "1",
+                "displayName": "Levels 1 and 2"
+              },
+              {
+                "value": "2",
+                "displayName": "Levels 1 to 3"
+              },
+              {
+                "value": "3",
+                "displayName": "Levels 1 to 4"
+              },
+              {
+                "value": "all",
+                "displayName": "Everything expanded"
+              }
+            ]
+          }
+        },
+        "rowHeight": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "indent": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "showHeader": {
+          "type": {
+            "bool": true
+          }
+        },
+        "headerHeight": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "fitWidth": {
+          "type": {
+            "bool": true
+          }
+        },
+        "showExpandButtons": {
+          "type": {
+            "bool": true
+          }
+        },
+        "zebra": {
+          "type": {
+            "bool": true
+          }
+        },
+        "dividers": {
+          "type": {
+            "bool": true
+          }
+        },
+        "padding": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "maxRows": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "ranking": {
+      "displayName": "Ranking and sorting",
+      "properties": {
+        "scope": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "parent",
+                "displayName": "Within the parent group"
+              },
+              {
+                "value": "overall",
+                "displayName": "Overall (whole level)"
+              }
+            ]
+          }
+        },
+        "rankBy": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "value",
+                "displayName": "Primary measure"
+              },
+              {
+                "value": "pct",
+                "displayName": "% of target"
+              },
+              {
+                "value": "target",
+                "displayName": "Target"
+              },
+              {
+                "value": "extra1",
+                "displayName": "Extra measure 1"
+              },
+              {
+                "value": "extra2",
+                "displayName": "Extra measure 2"
+              },
+              {
+                "value": "extra3",
+                "displayName": "Extra measure 3"
+              }
+            ]
+          }
+        },
+        "rankOrder": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "desc",
+                "displayName": "Highest first"
+              },
+              {
+                "value": "asc",
+                "displayName": "Lowest first"
+              }
+            ]
+          }
+        },
+        "sortBy": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "rank",
+                "displayName": "Rank (same as Rank by)"
+              },
+              {
+                "value": "value",
+                "displayName": "Primary measure"
+              },
+              {
+                "value": "pct",
+                "displayName": "% of target"
+              },
+              {
+                "value": "target",
+                "displayName": "Target"
+              },
+              {
+                "value": "extra1",
+                "displayName": "Extra measure 1"
+              },
+              {
+                "value": "extra2",
+                "displayName": "Extra measure 2"
+              },
+              {
+                "value": "extra3",
+                "displayName": "Extra measure 3"
+              },
+              {
+                "value": "move",
+                "displayName": "Movement"
+              },
+              {
+                "value": "name",
+                "displayName": "Name"
+              }
+            ]
+          }
+        },
+        "sortOrder": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "desc",
+                "displayName": "Descending (high to low, Z to A)"
+              },
+              {
+                "value": "asc",
+                "displayName": "Ascending (low to high, A to Z)"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "topN": {
+      "displayName": "Top N and Others",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "n": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "showOthers": {
+          "type": {
+            "bool": true
+          }
+        },
+        "othersLabel": {
+          "type": {
+            "text": true
+          }
+        }
+      }
+    },
+    "search": {
+      "displayName": "Search",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "placeholder": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "medals": {
+      "displayName": "Rank and medals",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "style": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "ribbon",
+                "displayName": "Medal with ribbon"
+              },
+              {
+                "value": "circle",
+                "displayName": "Filled circle"
+              },
+              {
+                "value": "ring",
+                "displayName": "Ring"
+              }
+            ]
+          }
+        },
+        "gold": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "silver": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "bronze": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "numberColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "tint": {
+          "type": {
+            "bool": true
+          }
+        },
+        "tintOpacity": {
+          "type": {
+            "numeric": true
+          }
+        }
+      }
+    },
+    "colRank": {
+      "displayName": "Column: Rank",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "colName": {
+      "displayName": "Column: Name",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "boldParents": {
+          "type": {
+            "bool": true
+          }
+        },
+        "showParent": {
+          "type": {
+            "bool": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "colMove": {
+      "displayName": "Column: Movement",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "mode": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "valueRank",
+                "displayName": "Prior measure is a value: arrows show rank change"
+              },
+              {
+                "value": "rank",
+                "displayName": "Prior measure is a rank number"
+              },
+              {
+                "value": "valuePct",
+                "displayName": "Prior measure is a value: arrows show % change"
+              }
+            ]
+          }
+        },
+        "rollup": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Automatic (sum, average for % measures)"
+              },
+              {
+                "value": "sum",
+                "displayName": "Sum of children"
+              },
+              {
+                "value": "avg",
+                "displayName": "Average of children"
+              },
+              {
+                "value": "max",
+                "displayName": "Maximum of children"
+              },
+              {
+                "value": "min",
+                "displayName": "Minimum of children"
+              },
+              {
+                "value": "none",
+                "displayName": "Blank"
+              }
+            ]
+          }
+        },
+        "showNumber": {
+          "type": {
+            "bool": true
+          }
+        },
+        "upColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "downColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "flatColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "colValue": {
+      "displayName": "Column: Primary measure",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "rollup": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Automatic (sum, average for % measures)"
+              },
+              {
+                "value": "sum",
+                "displayName": "Sum of children"
+              },
+              {
+                "value": "avg",
+                "displayName": "Average of children"
+              },
+              {
+                "value": "max",
+                "displayName": "Maximum of children"
+              },
+              {
+                "value": "min",
+                "displayName": "Minimum of children"
+              },
+              {
+                "value": "none",
+                "displayName": "Blank"
+              }
+            ]
+          }
+        },
+        "displayUnits": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Auto"
+              },
+              {
+                "value": "none",
+                "displayName": "None"
+              },
+              {
+                "value": "K",
+                "displayName": "Thousands (K)"
+              },
+              {
+                "value": "M",
+                "displayName": "Millions (M)"
+              },
+              {
+                "value": "B",
+                "displayName": "Billions (bn)"
+              },
+              {
+                "value": "T",
+                "displayName": "Trillions (tn)"
+              }
+            ]
+          }
+        },
+        "autoDecimals": {
+          "type": {
+            "bool": true
+          }
+        },
+        "decimals": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "prefix": {
+          "type": {
+            "text": true
+          }
+        },
+        "suffix": {
+          "type": {
+            "text": true
+          }
+        },
+        "showBar": {
+          "type": {
+            "bool": true
+          }
+        },
+        "barScale": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "scope",
+                "displayName": "Largest value in the rank scope"
+              },
+              {
+                "value": "level",
+                "displayName": "Largest value at the same level"
+              },
+              {
+                "value": "all",
+                "displayName": "Largest value of all rows"
+              }
+            ]
+          }
+        },
+        "barHeight": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "barColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "trackColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "colorByTarget": {
+          "type": {
+            "bool": true
+          }
+        },
+        "valueBold": {
+          "type": {
+            "bool": true
+          }
+        },
+        "valueItalic": {
+          "type": {
+            "bool": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "colTarget": {
+      "displayName": "Column: % of target",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "rollup": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Automatic (sum, average for % measures)"
+              },
+              {
+                "value": "sum",
+                "displayName": "Sum of children"
+              },
+              {
+                "value": "avg",
+                "displayName": "Average of children"
+              },
+              {
+                "value": "max",
+                "displayName": "Maximum of children"
+              },
+              {
+                "value": "min",
+                "displayName": "Minimum of children"
+              },
+              {
+                "value": "none",
+                "displayName": "Blank"
+              }
+            ]
+          }
+        },
+        "decimals": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "showBar": {
+          "type": {
+            "bool": true
+          }
+        },
+        "cap": {
+          "type": {
+            "bool": true
+          }
+        },
+        "barHeight": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "trackColor": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "showTargetValue": {
+          "type": {
+            "bool": true
+          }
+        },
+        "lowerIsBetter": {
+          "type": {
+            "bool": true
+          }
+        },
+        "statusLabel": {
+          "type": {
+            "bool": true
+          }
+        },
+        "displayUnits": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Auto"
+              },
+              {
+                "value": "none",
+                "displayName": "None"
+              },
+              {
+                "value": "K",
+                "displayName": "Thousands (K)"
+              },
+              {
+                "value": "M",
+                "displayName": "Millions (M)"
+              },
+              {
+                "value": "B",
+                "displayName": "Billions (bn)"
+              },
+              {
+                "value": "T",
+                "displayName": "Trillions (tn)"
+              }
+            ]
+          }
+        },
+        "prefix": {
+          "type": {
+            "text": true
+          }
+        },
+        "suffix": {
+          "type": {
+            "text": true
+          }
+        },
+        "targetBold": {
+          "type": {
+            "bool": true
+          }
+        },
+        "targetItalic": {
+          "type": {
+            "bool": true
+          }
+        }
+      }
+    },
+    "colExtra1": {
+      "displayName": "Column: Extra measure 1",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "rollup": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Automatic (sum, average for % measures)"
+              },
+              {
+                "value": "sum",
+                "displayName": "Sum of children"
+              },
+              {
+                "value": "avg",
+                "displayName": "Average of children"
+              },
+              {
+                "value": "max",
+                "displayName": "Maximum of children"
+              },
+              {
+                "value": "min",
+                "displayName": "Minimum of children"
+              },
+              {
+                "value": "none",
+                "displayName": "Blank"
+              }
+            ]
+          }
+        },
+        "displayUnits": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Auto"
+              },
+              {
+                "value": "none",
+                "displayName": "None"
+              },
+              {
+                "value": "K",
+                "displayName": "Thousands (K)"
+              },
+              {
+                "value": "M",
+                "displayName": "Millions (M)"
+              },
+              {
+                "value": "B",
+                "displayName": "Billions (bn)"
+              },
+              {
+                "value": "T",
+                "displayName": "Trillions (tn)"
+              }
+            ]
+          }
+        },
+        "autoDecimals": {
+          "type": {
+            "bool": true
+          }
+        },
+        "decimals": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "prefix": {
+          "type": {
+            "text": true
+          }
+        },
+        "suffix": {
+          "type": {
+            "text": true
+          }
+        },
+        "extraBold": {
+          "type": {
+            "bool": true
+          }
+        },
+        "extraItalic": {
+          "type": {
+            "bool": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "colExtra2": {
+      "displayName": "Column: Extra measure 2",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "rollup": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Automatic (sum, average for % measures)"
+              },
+              {
+                "value": "sum",
+                "displayName": "Sum of children"
+              },
+              {
+                "value": "avg",
+                "displayName": "Average of children"
+              },
+              {
+                "value": "max",
+                "displayName": "Maximum of children"
+              },
+              {
+                "value": "min",
+                "displayName": "Minimum of children"
+              },
+              {
+                "value": "none",
+                "displayName": "Blank"
+              }
+            ]
+          }
+        },
+        "displayUnits": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Auto"
+              },
+              {
+                "value": "none",
+                "displayName": "None"
+              },
+              {
+                "value": "K",
+                "displayName": "Thousands (K)"
+              },
+              {
+                "value": "M",
+                "displayName": "Millions (M)"
+              },
+              {
+                "value": "B",
+                "displayName": "Billions (bn)"
+              },
+              {
+                "value": "T",
+                "displayName": "Trillions (tn)"
+              }
+            ]
+          }
+        },
+        "autoDecimals": {
+          "type": {
+            "bool": true
+          }
+        },
+        "decimals": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "prefix": {
+          "type": {
+            "text": true
+          }
+        },
+        "suffix": {
+          "type": {
+            "text": true
+          }
+        },
+        "extraBold": {
+          "type": {
+            "bool": true
+          }
+        },
+        "extraItalic": {
+          "type": {
+            "bool": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "colExtra3": {
+      "displayName": "Column: Extra measure 3",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "header": {
+          "type": {
+            "text": true
+          }
+        },
+        "width": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "align": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "left",
+                "displayName": "Left"
+              },
+              {
+                "value": "center",
+                "displayName": "Center"
+              },
+              {
+                "value": "right",
+                "displayName": "Right"
+              }
+            ]
+          }
+        },
+        "rollup": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Automatic (sum, average for % measures)"
+              },
+              {
+                "value": "sum",
+                "displayName": "Sum of children"
+              },
+              {
+                "value": "avg",
+                "displayName": "Average of children"
+              },
+              {
+                "value": "max",
+                "displayName": "Maximum of children"
+              },
+              {
+                "value": "min",
+                "displayName": "Minimum of children"
+              },
+              {
+                "value": "none",
+                "displayName": "Blank"
+              }
+            ]
+          }
+        },
+        "displayUnits": {
+          "type": {
+            "enumeration": [
+              {
+                "value": "auto",
+                "displayName": "Auto"
+              },
+              {
+                "value": "none",
+                "displayName": "None"
+              },
+              {
+                "value": "K",
+                "displayName": "Thousands (K)"
+              },
+              {
+                "value": "M",
+                "displayName": "Millions (M)"
+              },
+              {
+                "value": "B",
+                "displayName": "Billions (bn)"
+              },
+              {
+                "value": "T",
+                "displayName": "Trillions (tn)"
+              }
+            ]
+          }
+        },
+        "autoDecimals": {
+          "type": {
+            "bool": true
+          }
+        },
+        "decimals": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "prefix": {
+          "type": {
+            "text": true
+          }
+        },
+        "suffix": {
+          "type": {
+            "text": true
+          }
+        },
+        "extraBold": {
+          "type": {
+            "bool": true
+          }
+        },
+        "extraItalic": {
+          "type": {
+            "bool": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "targetColors": {
+      "displayName": "Conditional colours (% of target)",
+      "properties": {
+        "goodFrom": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "warnFrom": {
+          "type": {
+            "numeric": true
+          }
+        },
+        "good": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "warn": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "bad": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "progress": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "colors": {
+      "displayName": "Colours",
+      "properties": {
+        "background": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "headerBackground": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "headerText": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "text": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "subText": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "divider": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "zebra": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "parentTint": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "hover": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "selected": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        },
+        "searchBorder": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    },
+    "notes": {
+      "displayName": "Data notes",
+      "properties": {
+        "show": {
+          "type": {
+            "bool": true
+          }
+        },
+        "color": {
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "tooltips": {
+    "supportedTypes": {
+      "default": true,
+      "canvas": true
+    },
+    "roles": [
+      "tooltips"
+    ]
+  },
+  "sorting": {
+    "default": {}
+  },
+  "supportsHighlight": false,
+  "supportsEmptyDataView": true,
+  "supportsKeyboardFocus": true,
+  "supportsMultiVisualSelection": true
+}

@@ -1,0 +1,27 @@
+{
+  "name": "hierarchy-leaderboard",
+  "version": "1.0.0",
+  "description": "Hierarchy Leaderboard by Abenathi - Power BI custom visual: ranked region to branch to banker tree or flat list with medals, bars, % of target, movement arrows, Top N and search",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "pbiviz start",
+    "package": "pbiviz package",
+    "lint": "eslint .",
+    "caps": "python3 tools/gen-capabilities.py",
+    "test": "node test/run-harness.mjs"
+  },
+  "dependencies": {
+    "powerbi-visuals-api": "^5.11.0",
+    "powerbi-visuals-utils-dataviewutils": "^6.1.0",
+    "powerbi-visuals-utils-formattingmodel": "^6.0.4",
+    "powerbi-visuals-utils-formattingutils": "^6.1.2"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.8.0",
+    "eslint": "^9.11.1",
+    "eslint-plugin-powerbi-visuals": "^1.0.0",
+    "powerbi-visuals-tools": "^7.2.1",
+    "typescript": "^5.5.4"
+  }
+}

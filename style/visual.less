@@ -1,0 +1,47 @@
+.hl-root { width: 100%; height: 100%; overflow: hidden; display: flex; flex-direction: column; box-sizing: border-box; font-family: Calibri, "Segoe UI", Arial, sans-serif; }
+.hl-root * { box-sizing: border-box; }
+.hl-probe { position: absolute; left: -9999px; top: 0; width: 60px; height: 60px; overflow: scroll; visibility: hidden; }
+.hl-toolbar { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 6px 8px; }
+.hl-search { position: relative; display: flex; align-items: center; border: 1px solid #C5CED4; border-radius: 6px; height: 30px; min-width: 100px; max-width: 100%; }
+.hl-search-input { flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: none; background: transparent; padding: 0 26px 0 10px; }
+.hl-search:focus-within { box-shadow: 0 0 0 2px rgba(27, 127, 121, 0.45); }
+.hl-search-clear { position: absolute; right: 2px; top: 0; bottom: 0; width: 24px; border: 0; background: transparent; cursor: pointer; padding: 0; line-height: 1; }
+.hl-btn { height: 30px; padding: 0 12px; border: 1px solid #C5CED4; border-radius: 6px; background: transparent; cursor: pointer; white-space: nowrap; }
+.hl-btn:hover { background: rgba(27, 127, 121, 0.1); }
+.hl-btn:focus-visible, .hl-chev:focus-visible, .hl-search-clear:focus-visible { outline: 2px solid #1B7F79; }
+.hl-scroll { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; }
+.hl-table { position: relative; }
+.hl-head { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: nowrap; }
+.hl-hcell { position: relative; display: flex; align-items: center; padding: 0 8px; min-width: 0; overflow: hidden; }
+.hl-htext { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-resize { position: absolute; right: 0; top: 0; bottom: 0; width: 8px; cursor: col-resize; }
+.hl-resize::after { content: ""; position: absolute; right: 3px; top: 25%; bottom: 25%; width: 1px; background: rgba(120, 130, 140, 0.45); }
+.hl-resize:hover::after { width: 2px; right: 2px; background: #1B7F79; }
+.hl-body { position: relative; }
+.hl-row { display: flex; flex-wrap: nowrap; align-items: center; cursor: pointer; outline: none; }
+.hl-row:hover { filter: brightness(0.97); }
+.hl-row:focus-visible { box-shadow: inset 0 0 0 2px #1B7F79; }
+.hl-cell { display: flex; align-items: center; min-width: 0; overflow: hidden; padding: 0 8px; height: 100%; }
+.hl-chev { flex: 0 0 auto; width: 18px; height: 18px; padding: 0; margin: 0 0 0 0; border: 0; background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; border-radius: 4px; }
+.hl-chev:hover { background: rgba(0, 0, 0, 0.08); }
+.hl-chev-sp { flex: 0 0 auto; display: inline-block; }
+.hl-name { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; justify-content: center; line-height: 1.15; }
+.hl-label, .hl-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl-rank { display: inline-block; }
+.hl-badge { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+.hl-medal { display: block; flex: 0 0 auto; }
+.hl-move { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.hl-arrow { flex: 0 0 auto; display: inline-block; }
+.hl-valbox { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
+.hl-valtext { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; max-width: 70%; }
+.hl-pctbox { display: flex; flex-direction: column; flex: 0 1 auto; min-width: 0; line-height: 1.1; }
+.hl-pctbox .hl-valtext { max-width: 100%; }
+.hl-track { position: relative; flex: 1 1 0; min-width: 10px; border-radius: 999px; overflow: hidden; }
+.hl-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 999px; }
+.hl-tick { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; }
+.hl-notes { flex: 0 0 auto; padding: 4px 8px; }
+.hl-note { line-height: 1.3; }
+.hl-nomatch { padding: 18px; }
+.hl-empty { padding: 20px 18px; }
+.hl-empty-title { font-weight: 700; margin-bottom: 6px; }
+.hl-empty ul { margin: 6px 0 0 18px; padding: 0; }

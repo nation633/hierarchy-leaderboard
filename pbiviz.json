@@ -1,0 +1,25 @@
+{
+    "visual": {
+        "name": "hierarchyLeaderboard",
+        "displayName": "Hierarchy Leaderboard by Abenathi",
+        "guid": "HierarchyLeaderboardEDBE41928ECB4E159E19A0C67A0904E5",
+        "visualClassName": "Visual",
+        "version": "1.0.0.0",
+        "description": "Ranked hierarchy leaderboard (region to branch to banker): expand/collapse tree or flat ranked list, medals, inline bars, % of target progress, extra measures, rank movement arrows, Top N with Others, search.",
+        "supportUrl": "https://github.com/nation633/hierarchy-leaderboard/issues",
+        "gitHubUrl": "https://github.com/nation633/hierarchy-leaderboard"
+    },
+    "apiVersion": "5.11.0",
+    "author": {
+        "name": "Abenathi",
+        "email": "56834716+nation633@users.noreply.github.com"
+    },
+    "assets": {
+        "icon": "assets/icon.png"
+    },
+    "externalJS": [],
+    "style": "style/visual.less",
+    "capabilities": "capabilities.json",
+    "dependencies": null,
+    "stringResources": []
+}
